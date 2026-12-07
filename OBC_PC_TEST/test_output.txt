@@ -1,0 +1,4463 @@
+================================
+OBC PAYLOAD INTEGRITY TEST
+================================
+MASTER BUFFER TEST PASSED
+MASTER BUFFER FULL - READ DEFERRED
+BACKPRESSURE TEST PASSED
+Master FSM initialized
+
+PROTOCOL TEST
+Status command: 0x20
+Reported occupancy: 528
+Data request packet:
+0x24
+0x2
+0x10
+Requested bytes: 528
+PROTOCOL TEST PASSED
+
+================
+Cycle: 1
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 528 B
+1     | 2       | 64 B
+1     | 3       | 1024 B
+1     | 4       | 0 B
+2     | 1       | 256 B
+2     | 2       | 85 B
+2     | 3       | 32 B
+2     | 4       | 410 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 2048 B
+4     | 1       | 512 B
+4     | 2       | 16 B
+4     | 3       | 0 B
+4     | 4       | 120 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 528 B | NORMAL
+Slave 1 | CH 3 | READ 1024 B | NORMAL
+Slave 2 | CH 1 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 410 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 2048 B | NORMAL
+Slave 4 | CH 1 | READ 512 B | NORMAL
+Selected channels: 7
+Total requested bytes: 4906
+Slave 1 | CH 1 | Received 528 B | SUCCESS
+Slave 1 | CH 3 | Received 1024 B | SUCCESS
+Slave 2 | CH 1 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 410 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 2048 B | SUCCESS
+Slave 4 | CH 1 | Received 512 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 4906
+Total collected bytes: 4906
+Host verified bytes: 4906
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 2
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 64 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 117 B
+2     | 3       | 32 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 16 B
+4     | 3       | 0 B
+4     | 4       | 152 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 152 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1560
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 152 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1560
+Total collected bytes: 6466
+Host verified bytes: 1560
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 3
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 64 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 149 B
+2     | 3       | 32 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 16 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 2 | READ 64 B | RESIDUAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 149 B | NORMAL
+Slave 2 | CH 3 | READ 32 B | RESIDUAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 2 | READ 16 B | RESIDUAL
+Selected channels: 12
+Total requested bytes: 1925
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 2 | Received 64 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 149 B | SUCCESS
+Slave 2 | CH 3 | Received 32 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 2 | Received 16 B | SUCCESS
+Successful transfers: 12
+Failed transfers: 0
+Cycle received bytes: 1925
+Total collected bytes: 8391
+Host verified bytes: 1925
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 4
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 9799
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 5
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 11335
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 6
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 12871
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 7
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 14535
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 8
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 15943
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 9
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 17479
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 10
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 19015
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 11
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 20807
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 12
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 22215
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 13
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 23751
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 14
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 25287
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 15
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 26951
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 16
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 28359
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 17
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 29895
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 18
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 31431
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 19
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 33223
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 20
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 34631
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 21
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 36167
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 22
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 37703
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 23
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 39367
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 24
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 40775
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 25
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 42311
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 26
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 43847
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 27
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 45639
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 28
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 47047
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 29
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 48583
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 30
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 50119
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 31
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 51783
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 32
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 53191
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 33
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 54727
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 34
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 56263
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 35
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 58055
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 36
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 59463
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 37
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 60999
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 38
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 62535
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 39
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 64199
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 40
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 65607
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 41
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 67143
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 42
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 68679
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 43
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 70471
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 44
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 71879
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 45
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 73415
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 46
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 74951
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 47
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 76615
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 48
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 78023
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 49
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 79559
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 50
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 81095
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 51
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 82887
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 52
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 84295
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 53
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 85831
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 54
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 87367
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 55
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 89031
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 56
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 90439
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 57
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 91975
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 58
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 93511
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 59
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 95303
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 60
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 96711
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 61
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 98247
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 62
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 99783
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 63
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 101447
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 64
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 102855
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 65
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 104391
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 66
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 105927
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 67
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 107719
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 68
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 109127
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 69
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 110663
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 70
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 112199
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 71
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 113863
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 72
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 115271
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 73
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 116807
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 74
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 118343
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 75
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 120135
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 76
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 121543
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 77
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 123079
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 78
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 124615
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 79
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 126279
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 80
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 127687
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 81
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 129223
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 82
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 130759
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 83
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 132551
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 84
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 133959
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 85
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 135495
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 86
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 137031
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 87
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 138695
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 88
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 140103
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 89
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 141639
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 90
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 143175
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 91
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 144967
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 92
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 146375
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 93
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 32 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 147911
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 94
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 48 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 149447
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 95
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 64 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 8
+Total requested bytes: 1664
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 8
+Failed transfers: 0
+Cycle received bytes: 1664
+Total collected bytes: 151111
+Host verified bytes: 1664
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 96
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 80 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 152519
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 97
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 64 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 96 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 96 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 154055
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 98
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 96 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 112 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 128 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Slave 4 | CH 4 | READ 128 B | NORMAL
+Selected channels: 7
+Total requested bytes: 1536
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Slave 4 | CH 4 | Received 128 B | SUCCESS
+Successful transfers: 7
+Failed transfers: 0
+Cycle received bytes: 1536
+Total collected bytes: 155591
+Host verified bytes: 1536
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 99
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 128 B
+2     | 2       | 128 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 128 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 32 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 1 | READ 128 B | NORMAL
+Slave 2 | CH 2 | READ 128 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 3 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 9
+Total requested bytes: 1792
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 1 | Received 128 B | SUCCESS
+Slave 2 | CH 2 | Received 128 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 3 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 9
+Failed transfers: 0
+Cycle received bytes: 1792
+Total collected bytes: 157383
+Host verified bytes: 1792
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================
+Cycle: 100
+SLAVE | CHANNEL | OCCUPANCY
+1     | 1       | 128 B
+1     | 2       | 0 B
+1     | 3       | 256 B
+1     | 4       | 0 B
+2     | 1       | 64 B
+2     | 2       | 32 B
+2     | 3       | 0 B
+2     | 4       | 128 B
+3     | 1       | 0 B
+3     | 2       | 128 B
+3     | 3       | 16 B
+3     | 4       | 512 B
+4     | 1       | 256 B
+4     | 2       | 0 B
+4     | 3       | 0 B
+4     | 4       | 64 B
+SCHEDULED TRANSFERS
+Slave 1 | CH 1 | READ 128 B | NORMAL
+Slave 1 | CH 3 | READ 256 B | NORMAL
+Slave 2 | CH 4 | READ 128 B | NORMAL
+Slave 3 | CH 2 | READ 128 B | NORMAL
+Slave 3 | CH 4 | READ 512 B | NORMAL
+Slave 4 | CH 1 | READ 256 B | NORMAL
+Selected channels: 6
+Total requested bytes: 1408
+Slave 1 | CH 1 | Received 128 B | SUCCESS
+Slave 1 | CH 3 | Received 256 B | SUCCESS
+Slave 2 | CH 4 | Received 128 B | SUCCESS
+Slave 3 | CH 2 | Received 128 B | SUCCESS
+Slave 3 | CH 4 | Received 512 B | SUCCESS
+Slave 4 | CH 1 | Received 256 B | SUCCESS
+Successful transfers: 6
+Failed transfers: 0
+Cycle received bytes: 1408
+Total collected bytes: 158791
+Host verified bytes: 1408
+PAYLOAD INTEGRITY PASSED
+CYCLE VALIDATION PASSED
+
+================================
+FINAL PAYLOAD INTEGRITY REPORT
+================================
+Completed cycles: 100
+Total generated bytes: 160519
+Host verified bytes: 158791
+Records verified: 716
+Remaining slave bytes: 1728
+Remaining master bytes: 0
+Peak master buffer usage: 4934
+Peak slave occupancy: 2048
+Unaccounted bytes: 0
+ALL PAYLOAD CHECKS PASSED

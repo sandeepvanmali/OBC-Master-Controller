@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.o
+*.elf
+*.hex
+*.exe
+*.zip
+OBC_PC_TEST/virtual_master
+OBC_PC_TEST/obc_test
+OBC_PC_TEST/timing_test
+OBC_PC_TEST/write_test
+OBC_PC_TEST/recovery_test
+OBC_PC_TEST/reliability_test
