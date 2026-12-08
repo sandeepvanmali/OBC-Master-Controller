@@ -32,7 +32,8 @@ bool spiReadPayload(
     uint8_t *payload,
     uint32_t payloadCapacity,
     uint32_t responseWaitUs,
-    uint32_t &receivedBytes
+    uint32_t &receivedBytes,
+    uint8_t *responseHeader = nullptr
 );
 
 #endif

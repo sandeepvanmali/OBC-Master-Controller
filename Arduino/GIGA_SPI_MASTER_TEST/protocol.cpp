@@ -70,6 +70,7 @@ ResponseHeader decodeResponseHeader(
 // 5. STATUS RESPONSE ENCODING
 // ====================================
 
+
 bool encodeStatusResponse(
     uint8_t slaveID,
     uint8_t channelID,
@@ -82,9 +83,16 @@ bool encodeStatusResponse(
         slaveID >= NUM_SLAVES ||
         channelID >= CHANNELS_PER_SLAVE ||
         ack > 3 || flags > 3 ||
-        occupancy > 65535UL)
+        occupancy > CHANNEL_BUFFER_SIZE)
     {
         return false;
+    }
+
+    // Saturate full-buffer occupancy
+    // to the maximum 16-bit value.
+    if (occupancy > 65535UL)
+    {
+        occupancy = 65535UL;
     }
 
     packet[0] = encodeResponseHeader(
@@ -245,6 +253,104 @@ void testProtocol()
         request.header.slaveID == 0 &&
         request.header.channelID == 2 &&
         request.requestedBytes == 528;
+    
+    // ====================================
+    // OCCUPANCY BOUNDARY TEST
+    // ====================================
+
+    Serial.println();
+    Serial.println("OCCUPANCY BOUNDARY TEST");
+
+    const uint32_t testValues[] = {
+        0, 127, 128, 528, 32768,
+        65534, 65535, 65536, 65537
+    };
+
+    bool boundaryPassed = true;
+
+    for (uint8_t i = 0; i < 9; i++)
+    {
+        uint32_t actual = testValues[i];
+
+        uint8_t packet[STATUS_RESPONSE_SIZE];
+
+        bool encoded = encodeStatusResponse(
+            0, 0, ACK_OK, 0,
+            actual, packet
+        );
+
+        bool valid;
+
+        Serial.print("Actual occupancy: ");
+        Serial.print(actual);
+
+        if (actual > CHANNEL_BUFFER_SIZE)
+        {
+            valid = !encoded;
+            Serial.print(" | Expected rejection");
+        }
+        else
+        {
+            uint32_t expected =
+                actual > 65535UL ?
+                65535UL : actual;
+
+            valid = false;
+
+            if (encoded)
+            {
+                StatusResponse decoded =
+                    decodeStatusResponse(packet);
+
+                valid =
+                    decoded.occupancy == expected;
+
+                Serial.print(" | Reported: ");
+                Serial.print(decoded.occupancy);
+            }
+        }
+
+        Serial.println(
+            valid ? " | PASS" : " | FAIL"
+        );
+
+        boundaryPassed =
+            boundaryPassed && valid;
+    }
+
+    // Verify READ request boundaries
+
+    uint8_t readPacket[DATA_REQUEST_SIZE];
+
+    bool readLimitPassed =
+        buildDataRequest(
+            0, 0, 65535UL, readPacket
+        ) &&
+        decodeDataRequest(
+            readPacket
+        ).requestedBytes == 65535UL &&
+        !buildDataRequest(
+            0, 0, 65536UL, readPacket
+        ) &&
+        !buildDataRequest(
+            0, 0, 0, readPacket
+        );
+
+    Serial.println(
+        readLimitPassed ?
+        "READ LENGTH LIMIT TEST PASSED" :
+        "READ LENGTH LIMIT TEST FAILED"
+    );
+
+    Serial.println(
+        boundaryPassed ?
+        "BOUNDARY TEST PASSED" :
+        "BOUNDARY TEST FAILED"
+    );
+
+    passed = passed &&
+             boundaryPassed &&
+             readLimitPassed;
 
     Serial.println(
         passed ? "PROTOCOL TEST PASSED" :

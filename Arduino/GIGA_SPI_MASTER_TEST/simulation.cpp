@@ -45,34 +45,56 @@ void initializeSimulation()
     }
 }
 
-bool simulatedStatusRequest(uint8_t s, uint8_t c, uint32_t &occupancy)
+
+bool simulatedStatusRequest(
+    uint8_t s,
+    uint8_t c,
+    uint32_t &occupancy)
 {
     occupancy = 0;
+
     if (!validChannel(s, c) || simulationOverflow)
         return false;
 
-    const uint8_t request = encodeCommand(s, c, CMD_GET_STATUS, 0);
-    const CommandFields cmd = decodeCommand(request);
-    if (cmd.slaveID != s || cmd.channelID != c ||
+    const uint8_t request =
+        encodeCommand(s, c, CMD_GET_STATUS, 0);
+
+    const CommandFields cmd =
+        decodeCommand(request);
+
+    if (cmd.slaveID != s ||
+        cmd.channelID != c ||
         cmd.command != CMD_GET_STATUS)
         return false;
 
-    // The simulator retains the original lightweight status format.
-    // Do not silently truncate an unrepresentable full 64 KiB occupancy.
     uint8_t response[STATUS_RESPONSE_SIZE];
-    if (!encodeStatusResponse(s, c, ACK_OK, 0,
-                              simulatedBuffers[s][c], response))
+
+    if (!encodeStatusResponse(
+            s, c, ACK_OK, 0,
+            simulatedBuffers[s][c],
+            response))
         return false;
 
-    const StatusResponse status = decodeStatusResponse(response);
-    if (status.header.slaveID != s || status.header.channelID != c ||
+    const StatusResponse status =
+        decodeStatusResponse(response);
+
+    // Expected saturated occupancy
+    const uint32_t expectedOccupancy =
+        simulatedBuffers[s][c] > 65535UL
+        ? 65535UL
+        : simulatedBuffers[s][c];
+
+    if (status.header.slaveID != s ||
+        status.header.channelID != c ||
         status.header.ack != ACK_OK ||
-        status.occupancy != simulatedBuffers[s][c])
+        status.occupancy != expectedOccupancy)
         return false;
 
     occupancy = status.occupancy;
+
     return true;
 }
+
 
 void simulateIncomingData()
 {

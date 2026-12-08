@@ -40,8 +40,12 @@ static bool testBackpressure()
     initializeMasterBuffer();
     initializeSimulation();
 
-    if (!enqueuePayload(0, 0, hostPayload, 65532) ||
-        !enqueuePayload(0, 1, hostPayload, 65532))
+    const uint32_t fillPayload =
+        MASTER_BUFFER_CAPACITY / 2 -
+        MASTER_RECORD_HEADER_SIZE;
+
+    if (!enqueuePayload(0, 0, hostPayload, fillPayload) ||
+        !enqueuePayload(0, 1, hostPayload, fillPayload))
     {
         return false;
     }

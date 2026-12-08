@@ -1,6 +1,5 @@
+
 import socket
-import struct
-import binascii
 import csv
 import time
 import tempfile
@@ -8,6 +7,7 @@ import tempfile
 from pathlib import Path
 from datetime import datetime
 from contextlib import ExitStack
+
 
 # ====================================
 # 1. HOST CONFIGURATION
@@ -19,13 +19,11 @@ HOST_PORT = 5001
 NUM_SLAVES = 4
 CHANNELS_PER_SLAVE = 4
 
-MAGIC = b"\xA5\x5A"
-VERSION = 1
-PACKET_TYPE = 0x01
-
-HEADER_SIZE = 12
-CRC_SIZE = 2
+HEADER_SIZE = 3
 MAX_PAYLOAD = 65535
+
+ACK_OK = 0x00
+
 
 # ====================================
 # 2. RECEIVE EXACT NUMBER OF BYTES
@@ -54,7 +52,7 @@ def receive_exact(connection, size, allow_eof=False):
 
 
 # ====================================
-# 3. RECEIVE COMPLETE HOST FRAME
+# 3. RECEIVE COMPACT HOST FRAME
 # ====================================
 
 def receive_frame(connection):
@@ -68,69 +66,39 @@ def receive_frame(connection):
     if header is None:
         return None
 
-    (
-        magic,
-        version,
-        packet_type,
-        slave,
-        channel,
-        length,
-        sequence
-    ) = struct.unpack(">2sBBBBHI", header)
+    # Original FPGA response header
+    packed_header = header[0]
 
-    # Validate transmission header
+    # Decode four 2-bit fields
+    slave = (packed_header >> 6) & 0x03
+    channel = (packed_header >> 4) & 0x03
+    ack = (packed_header >> 2) & 0x03
+    flags = packed_header & 0x03
 
-    if magic != MAGIC:
-        raise ValueError("Invalid start marker")
+    # Decode payload length: MSB followed by LSB
+    length = (header[1] << 8) | header[2]
 
-    if version != VERSION:
-        raise ValueError("Invalid protocol version")
-
-    if packet_type != PACKET_TYPE:
-        raise ValueError("Invalid packet type")
-
+    # Validate received header
     if not 0 <= slave < NUM_SLAVES:
         raise ValueError("Invalid slave address")
 
     if not 0 <= channel < CHANNELS_PER_SLAVE:
         raise ValueError("Invalid channel address")
 
-    if not 1 <= length <= MAX_PAYLOAD:
-        raise ValueError("Invalid payload length")
-
-    # Receive original OBC payload
-
-    payload = receive_exact(connection, length)
-
-    crc_bytes = receive_exact(
-        connection,
-        CRC_SIZE
-    )
-
-    received_crc = int.from_bytes(
-        crc_bytes,
-        byteorder="big"
-    )
-
-    # CRC-16/CCITT-FALSE
-
-    calculated_crc = binascii.crc_hqx(
-        header,
-        0xFFFF
-    )
-
-    calculated_crc = binascii.crc_hqx(
-        payload,
-        calculated_crc
-    )
-
-    if received_crc != calculated_crc:
-
+    if ack != ACK_OK:
         raise ValueError(
-            f"CRC mismatch: sequence {sequence}"
+            f"Invalid ACK: {ack}"
         )
 
-    return slave, channel, sequence, payload
+    if not 1 <= length <= MAX_PAYLOAD:
+        raise ValueError(
+            f"Invalid payload length: {length}"
+        )
+
+    # Receive complete original OBC payload
+    payload = receive_exact(connection, length)
+
+    return slave, channel, ack, flags, packed_header, payload
 
 
 # ====================================
@@ -140,15 +108,19 @@ def receive_frame(connection):
 def print_summary(counts, records, elapsed):
 
     total = sum(counts.values())
-
     largest = max(counts.values(), default=0)
+
+    application_overhead = records * HEADER_SIZE
+    application_bytes = total + application_overhead
 
     print("\n================================")
     print("FINAL HOST CAPTURE REPORT")
     print("================================")
 
-    print(f"Received records: {records}")
+    print(f"Received records: {records:,}")
     print(f"Received payload: {total:,} B")
+    print(f"Application headers: {application_overhead:,} B")
+    print(f"TCP application data: {application_bytes:,} B")
     print(f"Session duration: {elapsed:.3f} s")
 
     if elapsed > 0:
@@ -156,6 +128,18 @@ def print_summary(counts, records, elapsed):
         print(
             f"Average payload rate: "
             f"{total / elapsed / 1000:.3f} KB/s"
+        )
+
+        print(
+            f"Average application data rate: "
+            f"{application_bytes / elapsed / 1000:.3f} KB/s"
+        )
+
+    if application_bytes > 0:
+
+        print(
+            f"Application payload efficiency: "
+            f"{100 * total / application_bytes:.3f}%"
         )
 
     print("\nCHANNEL-WISE DATA COLLECTION")
@@ -181,22 +165,18 @@ def print_summary(counts, records, elapsed):
 def capture(connection, folder):
 
     counts = {}
-
     records = 0
-
-    expected_sequence = 1
 
     start = time.monotonic()
     last_report = start
 
-    status = "CAPTURE COMPLETE"
+    status = "TCP CONNECTION CLOSED AT RECORD BOUNDARY"
 
     with ExitStack() as stack:
 
         channel_files = {}
 
         # Create one file per OBC channel
-
         for slave in range(NUM_SLAVES):
 
             for channel in range(CHANNELS_PER_SLAVE):
@@ -214,7 +194,6 @@ def capture(connection, folder):
                 counts[key] = 0
 
         # Create transfer statistics file
-
         csv_file = stack.enter_context(
             open(
                 folder / "transfer_log.csv",
@@ -227,9 +206,12 @@ def capture(connection, folder):
 
         writer.writerow([
             "Time_s",
-            "Sequence",
+            "Record_number",
             "Slave",
             "Channel",
+            "Packed_header",
+            "ACK",
+            "Flags",
             "Payload_bytes",
             "Channel_file_offset",
             "Cumulative_channel_bytes"
@@ -244,53 +226,51 @@ def capture(connection, folder):
                 if frame is None:
                     break
 
-                slave, channel, sequence, payload = frame
-
-                # Detect missing or repeated frames
-
-                if sequence != expected_sequence:
-
-                    raise ValueError(
-                        f"Sequence error: expected "
-                        f"{expected_sequence}, "
-                        f"received {sequence}"
-                    )
+                (
+                    slave,
+                    channel,
+                    ack,
+                    flags,
+                    packed_header,
+                    payload
+                ) = frame
 
                 key = (slave, channel)
 
                 offset = counts[key]
 
-                # Store raw OBC data without modification
-
+                # Store raw OBC payload without modification
                 written = channel_files[key].write(
                     payload
                 )
 
                 if written != len(payload):
-                    raise OSError("Incomplete file write")
+
+                    raise OSError(
+                        "Incomplete file write"
+                    )
 
                 counts[key] += len(payload)
 
                 records += 1
 
-                expected_sequence += 1
-
                 elapsed = time.monotonic() - start
 
-                # Log record metadata
-
+                # Log received record metadata
                 writer.writerow([
                     f"{elapsed:.6f}",
-                    sequence,
+                    records,
                     slave + 1,
                     channel + 1,
+                    f"0x{packed_header:02X}",
+                    ack,
+                    flags,
                     len(payload),
                     offset,
                     counts[key]
                 ])
 
-                # Display statistics once per second
-
+                # Display live statistics once per second
                 now = time.monotonic()
 
                 if now - last_report >= 1:
@@ -315,7 +295,6 @@ def capture(connection, folder):
             status = f"CAPTURE ERROR: {error}"
 
     # Files are flushed and closed here
-
     elapsed = time.monotonic() - start
 
     print(f"\n{status}")
@@ -336,10 +315,12 @@ def capture(connection, folder):
 def main():
 
     root = Path("captures")
+
     root.mkdir(exist_ok=True)
 
     print("================================")
     print("OBC HOST PC RECEIVER")
+    print("COMPACT PROTOCOL - 3 BYTE HEADER")
     print("================================")
 
     with socket.socket(
@@ -358,6 +339,7 @@ def main():
         server.listen(1)
 
         print(f"Listening on TCP port {HOST_PORT}")
+
         print("Waiting for Arduino master...")
 
         connection, address = server.accept()
@@ -381,11 +363,13 @@ def main():
 if __name__ == "__main__":
 
     try:
+
         main()
 
     except KeyboardInterrupt:
+
         print("\nReceiver stopped.")
 
     except OSError as error:
-        print(f"Receiver error: {error}")
 
+        print(f"Receiver error: {error}")

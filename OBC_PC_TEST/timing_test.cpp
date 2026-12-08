@@ -24,6 +24,7 @@ static uint32_t responseWaitUs = 0;
 struct TimingChannel
 {
     uint32_t occupancy = 0;
+    uint32_t peak = 0;
     uint64_t generated = 0;
     uint64_t collected = 0;
     uint64_t dropped = 0;
@@ -81,6 +82,9 @@ static void advanceTime(uint64_t ns)
             }
 
             ch.occupancy = newOccupancy;
+
+            if (ch.occupancy > ch.peak)
+                ch.peak = ch.occupancy;
 
             // Track maximum occupancy
             if (ch.occupancy > peakOccupancy)
@@ -166,14 +170,9 @@ bool simulatedStatusRequest(
     // TURN 2: Status response - 3 bytes
     transferBytes(STATUS_RESPONSE_SIZE);
 
-    // Current protocol supports only 16-bit size
-    if (snapshot > 65535UL)
-    {
-        failedTransactions++;
-        return false;
-    }
-
-    occupancy = snapshot;
+    // Saturate occupancy to the 16-bit maximum
+    occupancy = snapshot > 65535UL
+        ? 65535UL : snapshot;
 
     return true;
 }
@@ -335,6 +334,8 @@ int main(int argc, char **argv)
                 << " | Collected: " << ch.collected
                 << " | Left: " << ch.occupancy
                 << " | Lost: " << ch.dropped
+                    << " | Peak: " << ch.peak
+                    << " B"
                 << "\n";
         }
     }

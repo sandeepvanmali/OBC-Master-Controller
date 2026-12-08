@@ -7,7 +7,7 @@
 #include "spi_transaction.h"
 #include "master_buffer.h"
 #include "write_transaction.h"
-#include "reliable_transaction.h"
+
 #include "host_protocol.h"
 #include "host_manager.h"
 #include "ethernet_link.h"
@@ -15,6 +15,8 @@
 #include "capture_scratch.h"
 #include <atomic>
 #include <chrono>
+
+
 
 // ====================================
 // 1. OPERATING MODES
@@ -37,11 +39,8 @@ constexpr uint32_t SPACE_WAIT_MS = 10;
 
 static bool systemReady = false;
 static bool captureFault = false;
-static uint32_t nextSequence = 1;
-static ReliableReadState pendingRead;
 
 static uint64_t statusRetries = 0;
-static uint64_t dataRetries = 0;
 static uint64_t communicationFailures = 0;
 static uint64_t backpressureEvents = 0;
 
@@ -78,13 +77,9 @@ static void hostWorker()
 // ====================================
 // 3. SEQUENCE MANAGEMENT
 // ====================================
-static uint32_t allocateSequence()
-{
-    // Stop rather than reuse transaction IDs after wraparound.
-    if (nextSequence == 0)
-        return 0;
-    return nextSequence++;
-}
+
+
+
 
 // ====================================
 // 4. CHECK MASTER BUFFER CAPACITY
@@ -122,117 +117,153 @@ static bool ensureMasterSpace(uint32_t requiredBytes)
 // ====================================
 // 5. RELIABLE STATUS REQUEST
 // ====================================
+
+ // ====================================
+ // 5. COMPACT STATUS REQUEST
+ // ====================================
+
 static bool hardwareStatusRequest(uint8_t slaveID,
                                   uint8_t channelID,
                                   uint32_t &occupancy)
 {
     occupancy = 0;
+
     if (captureFault || hostWorkerFault.load())
         return false;
 
-    const uint32_t sequence = allocateSequence();
-    if (sequence == 0)
+    if (slaveID >= NUM_SLAVES ||
+        channelID >= CHANNELS_PER_SLAVE)
         return false;
 
-    const WriteBus &bus = physicalReliableBus();
-
-    for (uint8_t attempt = 0; attempt < MAX_ATTEMPTS; attempt++)
+    for (uint8_t attempt = 0;
+         attempt < MAX_ATTEMPTS;
+         attempt++)
     {
         if (hostWorkerFault.load())
             return false;
+
         if (attempt > 0)
             statusRetries++;
 
-        if (reliableStatus(bus, slaveID, channelID, sequence,
-                           RESPONSE_WAIT_US, occupancy))
+        if (spiReadStatus(slaveID,
+                          channelID,
+                          RESPONSE_WAIT_US,
+                          occupancy))
+        {
             return true;
+        }
     }
 
     communicationFailures++;
-    Serial.println("RELIABLE STATUS FAILED");
+
+    Serial.println("COMPACT STATUS FAILED");
+
     return false;
 }
 
 // ====================================
 // 6. RELIABLE DATA COLLECTION
 // ====================================
-static bool hardwareDataRequest(uint8_t slaveID,
-                                uint8_t channelID,
-                                uint32_t requestedBytes,
-                                uint32_t &receivedBytes)
+
+// ====================================
+// 6. COMPACT DATA COLLECTION
+// ====================================
+
+
+// ====================================
+// 6. COMPACT DATA COLLECTION
+// ====================================
+
+static bool hardwareDataRequest(
+    uint8_t slaveID,
+    uint8_t channelID,
+    uint32_t requestedBytes,
+    uint32_t &receivedBytes)
 {
     receivedBytes = 0;
-    if (captureFault || hostWorkerFault.load() ||
-        slaveID >= NUM_SLAVES || channelID >= CHANNELS_PER_SLAVE ||
-        requestedBytes == 0 || requestedBytes > sizeof(capturePayloadScratch))
-        return false;
 
-    if (pendingRead.active)
+    // 1. Validate system state and request
+    if (captureFault ||
+        hostWorkerFault.load() ||
+        slaveID >= NUM_SLAVES ||
+        channelID >= CHANNELS_PER_SLAVE ||
+        requestedBytes == 0 ||
+        requestedBytes > 65535UL ||
+        requestedBytes > sizeof(capturePayloadScratch))
     {
-        Serial.println("UNRESOLVED READ TRANSACTION");
         return false;
     }
 
-    if (!ensureMasterSpace(requestedBytes + MASTER_RECORD_HEADER_SIZE))
+    // 2. Check available master RAM
+    if (!ensureMasterSpace(
+            requestedBytes + MASTER_RECORD_HEADER_SIZE))
+    {
         return false;
+    }
 
-    const uint32_t sequence = allocateSequence();
-    if (sequence == 0)
+    // 3. Recheck capture and Ethernet status
+    if (captureFault || hostWorkerFault.load())
+    {
+        captureFault = true;
         return false;
+    }
 
-    const WriteBus &bus = physicalReliableBus();
+    // 4. Execute compact SPI data handshake
+    uint32_t actualBytes = 0;
+    uint8_t responseHeader = 0;
 
-    // Close the queue gate under the same mutex used by the consumer.
-    // Once closed, only this producer accesses master_buffer until COMMIT.
-    // This permits the consumer to send a previously staged frame without
-    // holding or waiting on the queue mutex for the complete SPI operation.
+    if (!spiReadPayload(
+            slaveID,
+            channelID,
+            requestedBytes,
+            capturePayloadScratch,
+            sizeof(capturePayloadScratch),
+            RESPONSE_WAIT_US,
+            actualBytes,
+            &responseHeader))
+    {
+        communicationFailures++;
+        captureFault = true;
+
+        Serial.println("COMPACT READ FAILED");
+        return false;
+    }
+
+    // 5. Verify received payload length
+    if (actualBytes != requestedBytes)
+    {
+        communicationFailures++;
+        captureFault = true;
+
+        Serial.println("PAYLOAD LENGTH MISMATCH");
+        return false;
+    }
+
+    // 6. Store original FPGA header and payload
     {
         CaptureQueueGuard guard;
-        captureQueueBlocked() = true;
-    }
 
-    for (uint8_t attempt = 0; attempt < MAX_ATTEMPTS; attempt++)
-    {
-        if (attempt > 0)
-            dataRetries++;
-
-        const ReliableResult result = reliableRead(
-            bus, pendingRead, slaveID, channelID,
-            static_cast<uint16_t>(requestedBytes),
-            sequence, capturePayloadScratch, sizeof(capturePayloadScratch),
-            RESPONSE_WAIT_US, receivedBytes);
-
-        if (result == ReliableResult::COMPLETE)
+        if (!enqueuePayloadWithHeader(
+                responseHeader,
+                capturePayloadScratch,
+                actualBytes))
         {
-            if (receivedBytes != requestedBytes)
-            {
-                // Keep gate closed on an unexpected inconsistent result.
-                communicationFailures++;
-                return false;
-            }
+            captureFault = true;
 
-            {
-                CaptureQueueGuard guard;
-                captureQueueBlocked() = false;
-            }
-
-            rtos::ThisThread::yield();
-            return true;
-        }
-
-        if (result != ReliableResult::RETRY_REQUIRED)
-        {
-            communicationFailures++;
+            Serial.println("MASTER BUFFER STORE FAILED");
             return false;
         }
-        // Keep the gate closed and the same sequence on every retry.
     }
 
-    // Preserve pending READ state and keep the gate closed on failure.
-    communicationFailures++;
-    Serial.println("READ RETRY LIMIT REACHED");
-    return false;
+    // 7. Update received byte count
+    receivedBytes = actualBytes;
+
+    // 8. Allow Ethernet worker to execute
+    rtos::ThisThread::yield();
+
+    return true;
 }
+
 
 // ====================================
 // 7. SIMULATED HOST CONSUMPTION
@@ -280,7 +311,8 @@ void setup()
 {
     Serial.begin(DEBUG_BAUD_RATE);
     Serial.println("================================");
-    Serial.println("OBC MASTER CONTROLLER - STAGE 27");
+    Serial.println("OBC MASTER CONTROLLER");
+    Serial.println("COMPACT SPI PROTOCOL - 10 BYTE OVERHEAD");
     Serial.println("================================");
 
     activeMode = requestedMode;

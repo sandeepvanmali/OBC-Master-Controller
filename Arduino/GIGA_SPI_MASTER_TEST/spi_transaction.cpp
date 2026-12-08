@@ -15,9 +15,16 @@ static bool runSPITransaction(
     uint8_t *payload,
     uint32_t payloadCapacity,
     uint32_t responseWaitUs,
-    uint32_t &result)
+    uint32_t &result,
+    uint8_t *responseHeader)
 {
     result = 0;
+
+    // Initialize response header output
+    if (responseHeader != nullptr)
+    {
+        *responseHeader = 0;
+    }
 
     // Validate addresses
     if (slaveID >= NUM_SLAVES ||
@@ -233,6 +240,14 @@ static bool runSPITransaction(
                     endSlaveTransaction();
                 }
 
+                // Preserve the original FPGA
+                // packed response header.
+                if (readPayload &&
+                    responseHeader != nullptr)
+                {
+                    *responseHeader = response[0];
+                }
+
                 return true;
 
 
@@ -275,7 +290,8 @@ bool spiReadStatus(
         nullptr,
         0,
         responseWaitUs,
-        occupancy
+        occupancy,
+        nullptr
     );
 }
 
@@ -291,7 +307,8 @@ bool spiReadPayload(
     uint8_t *payload,
     uint32_t payloadCapacity,
     uint32_t responseWaitUs,
-    uint32_t &receivedBytes)
+    uint32_t &receivedBytes,
+    uint8_t *responseHeader)
 {
     return runSPITransaction(
         slaveID,
@@ -301,6 +318,7 @@ bool spiReadPayload(
         payload,
         payloadCapacity,
         responseWaitUs,
-        receivedBytes
+        receivedBytes,
+        responseHeader
     );
 }
